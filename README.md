@@ -2,7 +2,7 @@
 
 A multi-layer perceptron implemented with NumPy, including manual forward and
 backward passes, and trained on the MNIST handwritten-digit dataset. The
-repository also includes exploratory notebooks and a small PyTorch-based
+repository also includes a small PyTorch-based
 gradient comparison.
 
 ## Features

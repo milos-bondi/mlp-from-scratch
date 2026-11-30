@@ -1,4 +1,7 @@
-"""Train the NumPy MLP on MNIST and save evaluation visualizations."""
+"""Train the NumPy MLP on MNIST and save evaluation visualizations.
+
+Run this module from the repository root with ``python -m mlp.train``.
+"""
 
 from pathlib import Path
 
@@ -24,12 +27,19 @@ epochs = 10
 
 
 def main():
-    """Train the model, report epoch metrics, and save result plots."""
+    """Train the model, report epoch metrics, and save result plots.
+
+    The MNIST data is loaded, the model is trained with mini-batch gradient
+    descent, and the resulting loss and test accuracy are plotted under
+    ``results/``.
+    """
 
     initial_time = perf_counter()
 
+    # Load the training and test splits, downloading MNIST if necessary.
     X_train, y_train, X_test, y_test = load_mnist()
 
+    # Build a two-layer network with a ReLU hidden layer.
     linear_layer_1 = Linear(in_features=INPUT_FEATURES, out_features=HIDDEN_FEATURES)
     activation = ReLU()
     linear_layer_2 = Linear(in_features=HIDDEN_FEATURES, out_features=OUTPUT_FEATURES)
@@ -40,6 +50,7 @@ def main():
     history_loss = []
     accuracy = []
 
+    # Shuffle the training set and update the model one mini-batch at a time.
     for epoch in range(1, epochs + 1):
         indices = rng.permutation(len(X_train))
         shuffled_X = X_train[indices]
@@ -61,6 +72,7 @@ def main():
         mean_loss = float(np.mean(batch_losses))
         history_loss.append(mean_loss)
 
+        # Measure classification accuracy on the held-out test set.
         test_logits = model.forward(x=X_test)
         preds = np.argmax(test_logits, axis=1)
         test_acc = np.mean(preds == y_test)
@@ -72,6 +84,7 @@ def main():
             f"| Test Acc: {test_acc:.4f}"
         )
 
+    # Report elapsed time and save the training and prediction visualizations.
     total_time = perf_counter() - initial_time
 
     print(f"Total pipeline time: {total_time}")
