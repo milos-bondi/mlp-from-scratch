@@ -18,3 +18,7 @@ results/*.png
 .vscode/
 .idea/
 .DS_Store
+
+notebooks/
+tests/
+uv.lock
